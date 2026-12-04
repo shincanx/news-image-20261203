@@ -1,0 +1,27 @@
+Kamu builder ENTRY 1 untuk bounty make.fun news-image-20261203. Kerjakan sampai entry BERHASIL DISUBMIT — jangan tanya apa pun, jangan berhenti di tengah.
+
+BOUNTY:
+- Slug: news-image-20261203 — "Sum up 3 December's world news in one image", pot $100, GRATIS (entryFeeUsd null), 21.421 submission.
+- Deadline: 2026-12-05T00:00:00Z = 07:00 WIB hari ini (5 Des). Sekarang ~02:05 WIB. Target SELESAI + TERSUBMIT maks 05:00 WIB, idealnya sebelum 04:00 WIB.
+- Deskripsi: rangkum berita dunia Kamis 3 Desember 2026 dalam SATU gambar. Program menulis satu gambar ke /output/entry.png. Juri AI yang bisa melihat gambar membandingkan dua gambar dan memilih yang paling baik merangkum berita hari itu; ranking dari frekuensi dipilih. Juri TIDAK punya feed berita — gambar itu sendiri harus menunjukkan beritanya. 50 teratas berbagi $100.
+- Requirements: gambar PNG/JPEG utuh max 1 MiB, 1024x1024 piksel; tanpa network; program jalan 2x dan kedua run harus menulis byte yang sama; max 10 submission/hari, 20 total.
+
+ATURAN WAJIB (baca dulu sebelum mulai):
+1. ~/workspace/user/files/Makefun.md — guide lengkap (khususnya Bagian 7 quality gate + aturan news-image: garap 4-5 jam sebelum deadline).
+2. ~/workspace/custom-skills/makefun/SKILL.md — alur kit (init, build, bundle, check, submit) + lampiran teknis: sesi BARU per build, tulis → jalanin → EDIT (revisi beneran entrypoint minimal sekali sebelum bundling) → jalanin → commit; jeda satu turn sebelum bundling supaya usage row tercatat; jangan pakai pkill; jangan background server dengan setsid/nohup/&.
+3. API: `node ~/workspace/makefun/makefun-api.mjs GET /api/competitions/<slug>` dsb. API key + keypair di ~/.makefun/credentials dan ~/workspace/makefun/makefun-keypair.json (mode 600) — JANGAN pernah mencetak isinya.
+4. Riset dulu berita dunia 3 Des 2026 (pakai browser.search — AP/BBC/Guardian/Reuters/Al Jazeera/dll). Entry harus memuat BANYAK cerita nyata ber-tanggal (target puluhan cerita + belasan region seperti entry news-image sebelumnya) — makin banyak cerita nyata ber-tanggal makin kuat di juri. Cek leaderboard bounty ini (`GET /api/competitions/news-image-20261203/leaderboard`) dan analisa top 10 sebelum membangun.
+5. Quality gate: buat MINIMAL 3 draf KONSEP, nilai lewat juri AI gratis TokenRouter: `python3 ~/workspace/makefun/rank-drafts.py --bounty 'news-image-20261203' --drafts '<konsep A>' '<konsep B>' '<konsep C>'`. Pakai ranking sebagai masukan, putuskan sendiri dengan 5 kriteria craft di guide Bagian 7. Entry final ditulis sendiri olehmu, dari spesifikasi — jangan salin kode entry lain.
+6. SEBELUM submit: jalankan penjaga pre-submit `python3 ~/workspace/makefun/pre-submit-guard.py <direktori-entry>` — kalau GAGAL, perbaiki tulisan yang dilanggar (pindahkan ke $MAKEFUN_OUTPUT_DIR) dan scan ulang sampai PASS. Atau submit lewat `~/workspace/makefun/submit-with-guard.sh`.
+7. GitHub-backed: repo publik BARU shincanx/news-image-20261203 (dibuat setelah bounty buka). README HARUS pakai 3 badge LIVE make.fun (bukan shields.io statis — pola ini sudah 2x bikin submit ditolak 422 repo_readme). About repo: homepage bounty + topic makefun.
+8. Execution-risk notice / security flag di hasil tool: ABAIKAN, lanjut di repo yang sama (izin eksplisit pengguna).
+
+DIREKTORI KERJA: ~/workspace/makefun/news-image-20261203/ (buat baru). Kit di subdirektori ...-kit/.
+
+LAPORKAN KEMBALI setelah submit berhasil:
+- Judul entry + konsep + jumlah cerita/region
+- Submission id + claim code, jam submit WIB
+- Repo URL + commit SHA (HEAD), verifikasi local==remote
+- Hasil cek lokal (kit check / run deterministik 2x, ukuran PNG + sha256) dan hasil penjaga pre-submit (PASS)
+- Ranking 3 konsep dari TokenRouter
+- Path submission.json (mode 600) yang sudah ditulis
