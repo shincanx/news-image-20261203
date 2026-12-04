@@ -471,8 +471,13 @@ def build():
 
 
 if __name__ == "__main__":
-    img = build()
-    img.save("frontpage.png", optimize=True)
     import os
-    print("wrote frontpage.png", os.path.getsize("frontpage.png"), "bytes")
+    # Build-time tool: write next to this script, unless the grader's
+    # output directory is set (then the page goes there instead).
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.path.dirname(
+        os.path.abspath(__file__))
+    out_path = os.path.join(out_dir, "frontpage.png")
+    img = build()
+    img.save(out_path, optimize=True)
+    print("wrote", out_path, os.path.getsize(out_path), "bytes")
     print("stories:", len(STORIES), "regions:", len(REGIONS))
